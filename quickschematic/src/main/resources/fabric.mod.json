@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "quickschematic",
+	"version": "${version}",
+	"name": "QuickSchematic",
+	"description": "Bereiche auswählen, als Schematic speichern und in Blickrichtung einfügen. Mit Giant-Modus: Blöcke als riesige Pixel-Skulptur aus ihrer Textur bauen.",
+	"authors": ["Du"],
+	"license": "MIT",
+	"icon": "assets/quickschematic/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["de.quickschematic.QuickSchematic"],
+		"client": ["de.quickschematic.client.QuickSchematicClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
