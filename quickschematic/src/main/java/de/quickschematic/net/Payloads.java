@@ -76,7 +76,7 @@ public final class Payloads {
 	private Payloads() {
 	}
 
-	private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> type(String path) {
+	private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> typeOf(String path) {
 		return new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(MOD_ID, path));
 	}
 
@@ -110,7 +110,7 @@ public final class Payloads {
 	// ---------------------------------------------------------------- Client -> Server
 
 	public record Save(String name, BlockPos pos1, BlockPos pos2, int facing) implements CustomPacketPayload {
-		public static final Type<Save> TYPE = type("save");
+		public static final Type<Save> TYPE = typeOf("save");
 		public static final StreamCodec<FriendlyByteBuf, Save> CODEC = StreamCodec.ofMember(Save::write, Save::read);
 
 		private void write(FriendlyByteBuf buf) {
@@ -132,7 +132,7 @@ public final class Payloads {
 
 	public record ListRequest(int unused) implements CustomPacketPayload {
 		public static final ListRequest INSTANCE = new ListRequest(0);
-		public static final Type<ListRequest> TYPE = type("list_request");
+		public static final Type<ListRequest> TYPE = typeOf("list_request");
 		public static final StreamCodec<FriendlyByteBuf, ListRequest> CODEC = StreamCodec.ofMember(ListRequest::write, ListRequest::read);
 
 		private void write(FriendlyByteBuf buf) {
@@ -151,7 +151,7 @@ public final class Payloads {
 	}
 
 	public record Paste(String name, BlockPos anchor, int facing, int rotation, boolean pasteAir) implements CustomPacketPayload {
-		public static final Type<Paste> TYPE = type("paste");
+		public static final Type<Paste> TYPE = typeOf("paste");
 		public static final StreamCodec<FriendlyByteBuf, Paste> CODEC = StreamCodec.ofMember(Paste::write, Paste::read);
 
 		private void write(FriendlyByteBuf buf) {
@@ -174,7 +174,7 @@ public final class Payloads {
 
 	public record Undo(int unused) implements CustomPacketPayload {
 		public static final Undo INSTANCE = new Undo(0);
-		public static final Type<Undo> TYPE = type("undo");
+		public static final Type<Undo> TYPE = typeOf("undo");
 		public static final StreamCodec<FriendlyByteBuf, Undo> CODEC = StreamCodec.ofMember(Undo::write, Undo::read);
 
 		private void write(FriendlyByteBuf buf) {
@@ -193,7 +193,7 @@ public final class Payloads {
 	}
 
 	public record Delete(String name) implements CustomPacketPayload {
-		public static final Type<Delete> TYPE = type("delete");
+		public static final Type<Delete> TYPE = typeOf("delete");
 		public static final StreamCodec<FriendlyByteBuf, Delete> CODEC = StreamCodec.ofMember(Delete::write, Delete::read);
 
 		private void write(FriendlyByteBuf buf) {
@@ -218,7 +218,7 @@ public final class Payloads {
 	 * voxels: 0 = Luft, k = palette[k-1] (Block-IDs wie "minecraft:white_wool").
 	 */
 	public record Giant(String label, BlockPos anchor, int facing, int rotation, int sizeX, int sizeY, int sizeZ, List<String> palette, int[] voxels) implements CustomPacketPayload {
-		public static final Type<Giant> TYPE = type("giant");
+		public static final Type<Giant> TYPE = typeOf("giant");
 		public static final StreamCodec<FriendlyByteBuf, Giant> CODEC = StreamCodec.ofMember(Giant::write, Giant::read);
 
 		private void write(FriendlyByteBuf buf) {
@@ -253,7 +253,7 @@ public final class Payloads {
 
 	/** Client möchte den Inhalt einer Schematic für die Geister-Vorschau. */
 	public record PreviewRequest(String name) implements CustomPacketPayload {
-		public static final Type<PreviewRequest> TYPE = type("preview_request");
+		public static final Type<PreviewRequest> TYPE = typeOf("preview_request");
 		public static final StreamCodec<FriendlyByteBuf, PreviewRequest> CODEC = StreamCodec.ofMember(PreviewRequest::write, PreviewRequest::read);
 
 		private void write(FriendlyByteBuf buf) {
@@ -277,7 +277,7 @@ public final class Payloads {
 	 * voxels: 0 = Luft, k = palette[k-1] (Block-IDs). Leeres voxels-Array = zu groß, nur Umriss zeigen.
 	 */
 	public record PreviewData(String name, int sizeX, int sizeY, int sizeZ, List<String> palette, int[] voxels) implements CustomPacketPayload {
-		public static final Type<PreviewData> TYPE = type("preview_data");
+		public static final Type<PreviewData> TYPE = typeOf("preview_data");
 		public static final StreamCodec<FriendlyByteBuf, PreviewData> CODEC = StreamCodec.ofMember(PreviewData::write, PreviewData::read);
 
 		private void write(FriendlyByteBuf buf) {
@@ -304,7 +304,7 @@ public final class Payloads {
 
 
 	public record ListResponse(List<SchematicInfo> entries) implements CustomPacketPayload {
-		public static final Type<ListResponse> TYPE = type("list_response");
+		public static final Type<ListResponse> TYPE = typeOf("list_response");
 		public static final StreamCodec<FriendlyByteBuf, ListResponse> CODEC = StreamCodec.ofMember(ListResponse::write, ListResponse::read);
 
 		private void write(FriendlyByteBuf buf) {
